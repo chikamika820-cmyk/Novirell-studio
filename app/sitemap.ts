@@ -1,16 +1,14 @@
 import type { MetadataRoute } from "next";
-import { navigation, site } from "@/lib/site";
+import { site } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
-
+  // One-page site: every section lives on the root URL.
   return [
-    { url: site.url, lastModified, changeFrequency: "monthly", priority: 1 },
-    ...navigation.map((item) => ({
-      url: `${site.url}${item.href}`,
-      lastModified,
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    })),
+    {
+      url: site.url,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 1,
+    },
   ];
 }

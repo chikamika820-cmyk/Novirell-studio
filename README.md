@@ -1,51 +1,57 @@
-# Novirell Studio
+# Ouji
 
-Marketing website for **Novirell Studio**, an independent web design studio — built with Next.js (App Router), TypeScript, and Tailwind CSS.
+Website für **Ouji**, ein Beauty-Studio für Augenbrauen, Wimpern und
+professionelles Färben — gebaut mit Next.js (App Router), TypeScript und
+Tailwind CSS. Design: Apple-inspirierter Look in Rotwein und Dunkelbeige mit
+interaktiven 3D-Elementen (CSS-3D, ohne zusätzliche Bibliotheken).
 
 ## Stack
 
-- [Next.js 16](https://nextjs.org) with the App Router (fully static output)
-- [TypeScript](https://www.typescriptlang.org) in strict mode
-- [Tailwind CSS v4](https://tailwindcss.com) with a custom design-token theme
-- Fonts: Fraunces (display) and Geist (body) via `next/font`
+- [Next.js 16](https://nextjs.org) mit App Router (vollständig statisch)
+- [TypeScript](https://www.typescriptlang.org) im Strict Mode
+- [Tailwind CSS v4](https://tailwindcss.com) mit eigenem Design-Token-Theme
+- Fonts: Fraunces (Display) und Geist (Fließtext) via `next/font`
 
-## Getting started
+## Loslegen
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Dann [http://localhost:3000](http://localhost:3000) öffnen.
 
-### Scripts
+### Skripte
 
-| Command         | Description                        |
-| --------------- | ---------------------------------- |
-| `npm run dev`   | Start the development server       |
-| `npm run build` | Create the production build        |
-| `npm run start` | Serve the production build locally |
-| `npm run lint`  | Lint with ESLint                   |
+| Befehl          | Beschreibung                          |
+| --------------- | ------------------------------------- |
+| `npm run dev`   | Entwicklungsserver starten            |
+| `npm run build` | Produktions-Build erzeugen            |
+| `npm run start` | Produktions-Build lokal ausliefern    |
+| `npm run lint`  | Mit ESLint prüfen                     |
 
-## Project structure
+## Projektstruktur
 
 ```
-app/          Routes: home, /work, /services, /about, /contact,
-              plus 404, sitemap, robots, and favicon
-components/   Shared UI (header, footer, cards, contact form, reveal)
-lib/          Site config and content data (projects, services)
+app/          One-Pager (Startseite mit allen Sektionen),
+              404, Sitemap, Robots und Favicon
+components/   UI (Header, Footer, 3D-Hero, Tilt-Cards,
+              Produkt-Renderings, Buchungsformular, Reveal)
+lib/          Site-Konfiguration und Inhalte
+              (Behandlungen, Produkte, Farbnuancen)
 ```
 
-All pages are statically prerendered; there is no backend. The contact form
-composes an email in the visitor's mail client.
+Alle Seiten werden statisch vorgerendert; es gibt kein Backend. Das
+Buchungsformular öffnet eine vorausgefüllte E-Mail im Mail-Programm der
+Besucherin.
 
 ## Deployment
 
-The site deploys to [Vercel](https://vercel.com) with zero configuration.
-Optionally set `NEXT_PUBLIC_SITE_URL` to the production URL (used for
-metadata, sitemap, and robots); it defaults to
-`https://novirell-studio.vercel.app`.
+Die Site lässt sich ohne Konfiguration auf [Vercel](https://vercel.com)
+deployen. Optional `NEXT_PUBLIC_SITE_URL` auf die Produktions-URL setzen
+(für Metadaten, Sitemap und Robots); Standard ist
+`https://ouji-beauty.vercel.app`.
 
-## License
+## Lizenz
 
 [MIT](./LICENSE)

@@ -1,19 +1,23 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-ink: #0b0b0e;
-  --color-raised: #14141a;
-  --color-ivory: #f2efe9;
-  --color-muted: #a09b90;
-  --color-brass: #c9a876;
-  --color-line: #24242c;
+  --color-ink: #2b1d1a;
+  --color-cream: #faf6f0;
+  --color-shell: #f2ebe1;
+  --color-card: #fffdf9;
+  --color-wine: #722f37;
+  --color-wine-deep: #4c1f26;
+  --color-beige: #c9b29a;
+  --color-beige-deep: #a3866a;
+  --color-muted: #8d7c73;
+  --color-line: #e7ddd1;
   --font-sans: var(--font-geist-sans);
   --font-display: var(--font-fraunces);
 }
 
 ::selection {
-  background: #c9a876;
-  color: #0b0b0e;
+  background: #722f37;
+  color: #faf6f0;
 }
 
 html {
@@ -21,8 +25,8 @@ html {
 }
 
 body {
-  background: #0b0b0e;
-  color: #f2efe9;
+  background: #faf6f0;
+  color: #2b1d1a;
   font-family: var(--font-geist-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -41,7 +45,21 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #c9a876;
+  outline: 2px solid #722f37;
+}
+
+/* Frosted glass surfaces, in the spirit of apple.com navigation bars.
+   Nearly opaque by default; translucent only where blur is available. */
+.glass {
+  background: rgba(250, 246, 240, 0.96);
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .glass {
+    background: rgba(250, 246, 240, 0.78);
+    backdrop-filter: saturate(1.6) blur(18px);
+    -webkit-backdrop-filter: saturate(1.6) blur(18px);
+  }
 }
 
 /* Scroll-triggered reveal, disabled for users who prefer reduced motion. */
@@ -58,6 +76,68 @@ textarea:focus-visible {
   transform: none;
 }
 
+/* --- 3D hero stage ------------------------------------------------------- */
+
+.scene {
+  perspective: 1200px;
+}
+
+.stage {
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.25s ease-out;
+}
+
+.stage * {
+  transform-style: preserve-3d;
+}
+
+.float {
+  animation: float 7s ease-in-out infinite;
+}
+
+.float-slow {
+  animation: float 10s ease-in-out infinite;
+}
+
+.float-delayed {
+  animation: float 8s ease-in-out 1.6s infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+.spin-slow {
+  animation: spin 26s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Interactive 3D tilt cards. */
+.tilt {
+  transform-style: preserve-3d;
+  transform: perspective(900px) rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg))
+    translateY(var(--lift, 0));
+  transition:
+    transform 0.3s ease-out,
+    box-shadow 0.3s ease-out;
+}
+
+.tilt-inner {
+  transform: translateZ(34px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -65,6 +145,19 @@ textarea:focus-visible {
 
   .reveal {
     opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .float,
+  .float-slow,
+  .float-delayed,
+  .spin-slow {
+    animation: none;
+  }
+
+  .stage,
+  .tilt {
     transform: none;
     transition: none;
   }

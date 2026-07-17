@@ -1,30 +1,29 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { treatments } from "@/lib/services";
 import { site } from "@/lib/site";
 
-const budgets = ["Under €10k", "€10k – €25k", "€25k – €50k", "€50k+"];
-
 const fieldClasses =
-  "w-full rounded-md border border-line bg-raised px-4 py-3 text-ivory placeholder:text-muted/70 transition-colors focus:border-brass";
+  "w-full rounded-xl border border-line bg-card px-4 py-3 text-ink placeholder:text-muted/70 transition-colors focus:border-wine";
 
 /**
  * The site has no backend by design: submitting composes an email in the
- * visitor's mail client with the form contents pre-filled.
+ * visitor's mail client with the booking request pre-filled.
  */
 export function ContactForm() {
   const [name, setName] = useState("");
-  const [company, setCompany] = useState("");
-  const [budget, setBudget] = useState(budgets[1]);
+  const [treatment, setTreatment] = useState(treatments[0].name);
+  const [preferredDate, setPreferredDate] = useState("");
   const [message, setMessage] = useState("");
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const subject = `Project inquiry — ${company || name}`;
+    const subject = `Terminanfrage — ${treatment}`;
     const body = [
       `Name: ${name}`,
-      `Company: ${company}`,
-      `Budget: ${budget}`,
+      `Behandlung: ${treatment}`,
+      `Wunschtermin: ${preferredDate || "flexibel"}`,
       "",
       message,
     ].join("\n");
@@ -38,7 +37,7 @@ export function ContactForm() {
       <div className="grid gap-6 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className="mb-2 block text-sm text-muted">
-            Your name
+            Dein Name
           </label>
           <input
             id="name"
@@ -48,39 +47,38 @@ export function ContactForm() {
             value={name}
             onChange={(event) => setName(event.target.value)}
             className={fieldClasses}
-            placeholder="Ada Lindgren"
+            placeholder="Mia Beispiel"
           />
         </div>
         <div>
-          <label htmlFor="company" className="mb-2 block text-sm text-muted">
-            Company
+          <label htmlFor="preferred-date" className="mb-2 block text-sm text-muted">
+            Wunschtermin
           </label>
           <input
-            id="company"
-            name="company"
-            autoComplete="organization"
-            value={company}
-            onChange={(event) => setCompany(event.target.value)}
+            id="preferred-date"
+            name="preferred-date"
+            value={preferredDate}
+            onChange={(event) => setPreferredDate(event.target.value)}
             className={fieldClasses}
-            placeholder="Lindgren & Co."
+            placeholder="z. B. Freitag nachmittags"
           />
         </div>
       </div>
 
       <div>
-        <label htmlFor="budget" className="mb-2 block text-sm text-muted">
-          Budget
+        <label htmlFor="treatment" className="mb-2 block text-sm text-muted">
+          Behandlung
         </label>
         <select
-          id="budget"
-          name="budget"
-          value={budget}
-          onChange={(event) => setBudget(event.target.value)}
+          id="treatment"
+          name="treatment"
+          value={treatment}
+          onChange={(event) => setTreatment(event.target.value)}
           className={fieldClasses}
         >
-          {budgets.map((option) => (
-            <option key={option} value={option}>
-              {option}
+          {treatments.map((option) => (
+            <option key={option.number} value={option.name}>
+              {option.name} · {option.price}
             </option>
           ))}
         </select>
@@ -88,29 +86,28 @@ export function ContactForm() {
 
       <div>
         <label htmlFor="message" className="mb-2 block text-sm text-muted">
-          About the project
+          Deine Nachricht
         </label>
         <textarea
           id="message"
           name="message"
-          required
-          rows={6}
+          rows={5}
           value={message}
           onChange={(event) => setMessage(event.target.value)}
           className={fieldClasses}
-          placeholder="What are you building, and what should it achieve?"
+          placeholder="Erzähl uns kurz, welcher Look dir vorschwebt — oder stell deine Fragen."
         />
       </div>
 
       <button
         type="submit"
-        className="rounded-full bg-ivory px-8 py-3 font-medium text-ink transition-colors hover:bg-brass"
+        className="rounded-full bg-wine px-8 py-3 font-medium text-cream transition-colors hover:bg-wine-deep"
       >
-        Compose email
+        Anfrage senden
       </button>
       <p className="text-sm text-muted">
-        Submitting opens your mail client with everything pre-filled — nothing
-        is stored or sent anywhere else.
+        Beim Absenden öffnet sich dein E-Mail-Programm mit allen Angaben
+        vorausgefüllt — es wird nichts gespeichert oder anderweitig versendet.
       </p>
     </form>
   );

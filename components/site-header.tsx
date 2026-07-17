@@ -1,12 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { navigation } from "@/lib/site";
+import { navigation, site } from "@/lib/site";
 
 export function SiteHeader() {
-  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -28,51 +26,45 @@ export function SiteHeader() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
         scrolled || menuOpen
-          ? "border-b border-line bg-ink/85 backdrop-blur-md"
+          ? "glass border-b border-line"
           : "border-b border-transparent"
       }`}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 md:h-20">
         <Link
           href="/"
-          className="font-display text-lg tracking-tight text-ivory"
-          aria-label="Novirell Studio — home"
+          className="font-display text-xl tracking-tight text-ink"
+          aria-label="Ouji — Startseite"
         >
-          Novirell<span className="text-brass">.</span>
+          Ouji<span className="text-wine">.</span>
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
-          {navigation.map((item) => {
-            const active = pathname.startsWith(item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-                className={`text-sm transition-colors ${
-                  active ? "text-ivory" : "text-muted hover:text-ivory"
-                }`}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
+        <nav className="hidden items-center gap-8 md:flex" aria-label="Hauptnavigation">
+          {navigation.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="text-sm text-muted transition-colors hover:text-ink"
+            >
+              {item.label}
+            </Link>
+          ))}
           <Link
-            href="/contact"
-            className="rounded-full border border-line px-4 py-2 text-sm text-ivory transition-colors hover:border-brass hover:text-brass"
+            href="/#kontakt"
+            className="rounded-full bg-wine px-4 py-2 text-sm font-medium text-cream transition-colors hover:bg-wine-deep"
           >
-            Start a project
+            Termin buchen
           </Link>
         </nav>
 
         <button
           type="button"
-          className="flex h-10 w-10 items-center justify-center text-ivory md:hidden"
+          className="flex h-10 w-10 items-center justify-center text-ink md:hidden"
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
           onClick={() => setMenuOpen((open) => !open)}
         >
-          <span className="sr-only">{menuOpen ? "Close menu" : "Open menu"}</span>
+          <span className="sr-only">{menuOpen ? "Menü schließen" : "Menü öffnen"}</span>
           <span aria-hidden className="relative block h-3 w-5">
             <span
               className={`absolute left-0 top-0 h-px w-full bg-current transition-transform duration-300 ${
@@ -91,15 +83,15 @@ export function SiteHeader() {
       {menuOpen && (
         <nav
           id="mobile-menu"
-          aria-label="Primary"
-          className="flex h-[calc(100dvh-4rem)] flex-col justify-between border-t border-line bg-ink px-6 py-10 md:hidden"
+          aria-label="Hauptnavigation"
+          className="flex h-[calc(100dvh-4rem)] flex-col justify-between border-t border-line bg-cream px-6 py-10 md:hidden"
         >
           <ul className="space-y-2">
             {navigation.map((item, index) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="font-display block py-3 text-4xl text-ivory"
+                  className="font-display block py-3 text-4xl text-ink"
                   style={{ transitionDelay: `${index * 40}ms` }}
                   onClick={() => setMenuOpen(false)}
                 >
@@ -109,9 +101,12 @@ export function SiteHeader() {
             ))}
           </ul>
           <p className="text-sm text-muted">
-            New business —{" "}
-            <a href="mailto:hello@novirell.studio" className="text-ivory underline underline-offset-4">
-              hello@novirell.studio
+            Termine —{" "}
+            <a
+              href={`mailto:${site.email}`}
+              className="text-ink underline underline-offset-4"
+            >
+              {site.email}
             </a>
           </p>
         </nav>

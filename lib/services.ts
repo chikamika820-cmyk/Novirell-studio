@@ -1,84 +1,58 @@
-export type Service = {
+export type Treatment = {
   number: string;
   name: string;
   description: string;
-  deliverables: string[];
+  duration: string;
+  price: string;
 };
 
-export const services: Service[] = [
+export const treatments: Treatment[] = [
   {
     number: "01",
-    name: "Brand identity",
+    name: "Augenbrauen färben",
     description:
-      "The foundations a company stands on: a name given shape, a voice given rules, a mark that still feels right ten years on.",
-    deliverables: [
-      "Positioning & messaging",
-      "Logo & visual identity",
-      "Typography & colour systems",
-      "Brand guidelines",
-    ],
+      "Sanfte Färbung mit hautschonenden Pigmenten — für definierte, dichte Brauen, abgestimmt auf Hautton und Haarfarbe.",
+    duration: "20 Min.",
+    price: "ab 18 €",
   },
   {
     number: "02",
-    name: "Web design",
+    name: "Wimpern färben",
     description:
-      "Websites designed like publications — clear hierarchy, honest copy, and layouts that hold up on every screen and in every language.",
-    deliverables: [
-      "Information architecture",
-      "Art direction",
-      "Responsive UI design",
-      "Prototyping & motion",
-    ],
+      "Tiefschwarze oder braune Färbung bis in die Spitzen. Der Mascara-Effekt, der morgens schon da ist.",
+    duration: "25 Min.",
+    price: "ab 22 €",
   },
   {
     number: "03",
-    name: "Development",
+    name: "Browlifting & Lamination",
     description:
-      "Fast, accessible front ends built on modern tooling. We ship code we are happy to maintain — measured, tested, and boring in the best way.",
-    deliverables: [
-      "Next.js & React builds",
-      "CMS integration",
-      "Performance & accessibility",
-      "Analytics & SEO foundations",
-    ],
+      "Brauenhärchen werden in Form gelegt, fixiert und gefärbt — für den vollen, gebürsteten Editorial-Look über Wochen.",
+    duration: "50 Min.",
+    price: "ab 49 €",
   },
   {
     number: "04",
-    name: "Product design",
+    name: "Lash Lifting",
     description:
-      "Interfaces for software people use every day. We turn dense workflows into calm screens, and one-off features into coherent systems.",
-    deliverables: [
-      "UX research & flows",
-      "Interface design",
-      "Design systems",
-      "Developer handoff",
-    ],
-  },
-];
-
-export const process = [
-  {
-    number: "01",
-    name: "Discover",
-    description:
-      "We start with questions, not mockups — your goals, your audience, and what the current site fails to say. Every engagement begins with a written brief we both sign off on.",
+      "Natürlicher Schwung von der Wurzel an, inklusive Färbung und Keratin-Pflege. Hält sechs bis acht Wochen.",
+    duration: "60 Min.",
+    price: "ab 59 €",
   },
   {
-    number: "02",
-    name: "Design",
+    number: "05",
+    name: "Henna Brows",
     description:
-      "Art direction and structure first, pixels second. You see real pages with real copy early, and we iterate in the open until the direction is unmistakably yours.",
+      "Färbung mit Henna, die auch die Haut leicht schattiert — für einen weichen Puder-Effekt mit mehr Tiefe.",
+    duration: "40 Min.",
+    price: "ab 39 €",
   },
   {
-    number: "03",
-    name: "Build",
+    number: "06",
+    name: "Brauen-Styling komplett",
     description:
-      "The approved design becomes a fast, accessible production build. No surprises at launch — you review the real site on real devices throughout.",
-  },
-  {
-    number: "04",
-    name: "Launch",
-    description:
-      "We handle deployment, redirects, and analytics, then stay close after release. Most clients keep us on for measured, monthly improvements.",
+      "Vermessung, Zupfen, Färben und Finish in einem Termin — unser Signature-Treatment für den perfekten Rahmen.",
+    duration: "45 Min.",
+    price: "ab 42 €",
   },
 ];
